@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STL &amp; 3MF Quick Inspector — MeshTooly</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" class="brand-icon" width="22" height="22" />
+        <div>
+          <h1 class="brand-title">STL &amp; 3MF Inspector</h1>
+          <p class="brand-sub">100% Local · Zero Uploads</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="unitToggleBtn" class="chip-btn" title="Switch mm / inches">mm</button>
+        <a href="popup.html?mode=tab" target="_blank" rel="noopener noreferrer" id="expandTabBtn" class="chip-btn" title="Open in full browser tab">Expand ↗</a>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left / Top: 3D Preview + Dropzone -->
+      <section class="viewport-card">
+        <div class="canvas-wrap" id="dropZone">
+          <canvas id="viewerCanvas" aria-label="3D model preview"></canvas>
+
+          <div class="empty-overlay" id="emptyOverlay">
+            <div class="empty-badge">STL · 3MF</div>
+            <p class="empty-title">Drop a local 3D model here</p>
+            <p class="empty-hint">Binary/ASCII STL or multi-part 3MF · processed offline</p>
+            <div class="empty-actions">
+              <button type="button" id="chooseFileBtn" class="btn-primary">Choose File</button>
+              <button type="button" id="loadDemoBtn" class="btn-ghost">Try Sample</button>
+            </div>
+          </div>
+
+          <div class="viewer-toolbar hidden" id="viewerToolbar">
+            <span class="file-pill" id="fileNamePill">model.stl</span>
+            <div class="toolbar-btns">
+              <button type="button" id="wireframeBtn" class="mini-btn">Wireframe</button>
+              <button type="button" id="resetViewBtn" class="mini-btn">Reset</button>
+              <button type="button" id="openAnotherBtn" class="mini-btn accent">New File</button>
+            </div>
+          </div>
+
+          <div class="drag-hint hidden" id="dragHint">Drag to orbit · Scroll to zoom · Double-click to reset</div>
+        </div>
+        <input type="file" id="fileInput" accept=".stl,.3mf" hidden />
+        <div class="error-banner hidden" id="errorBanner" role="alert"></div>
+      </section>
+
+      <!-- Right / Bottom: Metrics, Printer Fit, Mesh Health & Next Actions -->
+      <section class="panel-stack" id="resultsPanel">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Dimensions (<span id="dimUnitLabel">mm</span>)</span>
+            <strong class="stat-value" id="statDims">—</strong>
+            <span class="stat-meta" id="statFormat">Waiting for model</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Triangles &amp; Parts</span>
+            <strong class="stat-value" id="statTris">—</strong>
+            <span class="stat-meta" id="statFileSize">Local parser ready</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Volume &amp; Est. PLA</span>
+            <strong class="stat-value" id="statVolume">—</strong>
+            <span class="stat-meta" id="statPla">~35% shell+infill est.</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Mesh Health</span>
+            <strong class="stat-value" id="statHealth">—</strong>
+            <span class="stat-meta" id="statHealthMeta">Open / non-manifold check</span>
+          </div>
+        </div>
+
+        <div class="fit-card">
+          <div class="fit-header">
+            <label for="printerSelect" class="fit-label">Build Plate Check</label>
+            <select id="printerSelect" class="printer-select" aria-label="3D printer build volume preset"></select>
+          </div>
+          <div class="fit-result neutral" id="fitResult">
+            Load an STL or 3MF file to check whether it fits your printer build plate.
+          </div>
+        </div>
+
+        <div class="tools-card">
+          <div class="tools-header">
+            <span class="tools-title" id="toolsHeading">Quick Pre-Slicer Actions on MeshTooly</span>
+            <a href="https://meshtooly.com/" target="_blank" rel="noopener noreferrer" class="tools-home">meshtooly.com ↗</a>
+          </div>
+          <div class="tools-links" id="toolsLinks">
+            <a href="https://meshtooly.com/3mf-to-stl" target="_blank" rel="noopener noreferrer" class="tool-pill" data-tool="3mf-to-stl">3MF → STL</a>
+            <a href="https://meshtooly.com/stl-to-3mf" target="_blank" rel="noopener noreferrer" class="tool-pill" data-tool="stl-to-3mf">STL → 3MF</a>
+            <a href="https://meshtooly.com/3mf-viewer" target="_blank" rel="noopener noreferrer" class="tool-pill" data-tool="3mf-viewer">3MF Viewer</a>
+            <a href="https://meshtooly.com/stl-splitter" target="_blank" rel="noopener noreferrer" class="tool-pill" data-tool="stl-splitter">STL Splitter</a>
+            <a href="https://meshtooly.com/stl-repair" target="_blank" rel="noopener noreferrer" class="tool-pill" data-tool="stl-repair">STL Repair</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="mesh-parser.js"></script>
+  <script src="viewer-3d.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
